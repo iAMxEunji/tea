@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Money Tracker Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&family=Noto+Sans+Lao:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- Header -->
+  <header class="topbar">
+    <div class="hello">
+      <img class="avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' fill='%23f0c9a8'/><circle cx='20' cy='16' r='7' fill='%23e8a87c'/><path d='M4 40c2-11 10-14 16-14s14 3 16 14z' fill='%23d9805a'/><path d='M12 15c0-9 16-9 16 0-3-4-13-4-16 0z' fill='%23d9a441'/></svg>" alt="avatar">
+      <h1>Hello, Siburian</h1>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab active">Overview</button>
+      <button class="tab">Wealth</button>
+      <button class="tab">Cards</button>
+      <button class="tab">Tools</button>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button class="pill-btn">
+        <svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+        <i class="dot"></i><span>24</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="grid">
+
+    <!-- Balance -->
+    <section class="card balance">
+      <div class="row between">
+        <div class="seg" id="currency">
+          <button class="active" data-cur="USD"><span class="flag">🇺🇸</span>USD</button>
+          <button data-cur="IDR">IDR</button>
+          <button data-cur="MYR">MYR</button>
+        </div>
+        <div class="acct">
+          <small>Account Number</small>
+          <div><b id="acctNo">90340222748</b>
+            <button class="copy" id="copyBtn" title="Copy">
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            </button></div>
+        </div>
+      </div>
+      <small class="label">Active Balance</small>
+      <div class="big-row">
+        <h2 class="big" id="balance">$92,142.10</h2>
+        <button class="eye" id="eyeBal" aria-label="Toggle balance">
+          <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <div class="actions">
+        <button class="btn dark" data-modal="Transfer Balance">
+          <svg viewBox="0 0 24 24"><path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Transfer Balance</button>
+        <button class="btn outline" data-modal="Request Balance">
+          <svg viewBox="0 0 24 24"><path d="M12 9v11m0 0-4-4m4 4 4-4"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/></svg>Request Balance</button>
+        <button class="dots">•••</button>
+      </div>
+      <button class="fab" aria-label="Go">
+        <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </button>
+    </section>
+
+    <!-- Rewards -->
+    <section class="card rewards">
+      <svg class="sparkle" viewBox="0 0 100 100"><path d="M50 0C54 30 70 46 100 50 70 54 54 70 50 100 46 70 30 54 0 50 30 46 46 30 50 0Z"/></svg>
+      <div class="row between">
+        <div class="priority"><span>PRIORITY</span><i><svg viewBox="0 0 100 100"><path d="M50 8C53 36 64 47 92 50 64 53 53 64 50 92 47 64 36 53 8 50 36 47 47 36 50 8Z"/></svg></i></div>
+        <button class="round-ghost">•••</button>
+      </div>
+      <small class="label dk">Your Rewards</small>
+      <div class="big-row">
+        <h2 class="reward-num">$12,172.07</h2>
+        <span class="badge">+40% this month</span>
+      </div>
+      <div class="mini-row">
+        <div class="mini"><div class="row between"><small>Delibix Points</small>
+          <svg class="ey" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <b><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span id="points">4,780</span></b></div>
+        <div class="mini"><div class="row between"><small>Voucher</small>
+          <svg class="ey" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <b><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4Z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg><span>124</span></b></div>
+      </div>
+    </section>
+
+    <!-- Spending -->
+    <section class="card spending">
+      <div class="card-head">
+        <div class="title"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 8h12l1 12H5Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span>Spending</div>
+        <button class="chip" id="monthBtn">April</button>
+      </div>
+      <div class="donut-wrap">
+        <svg class="donut" viewBox="0 0 200 200" id="donut"></svg>
+        <div class="donut-c"><b id="spendTotal">$916.10</b><span class="neg" id="spendPct">+12%</span></div>
+      </div>
+      <div class="note"><svg viewBox="0 0 24 24"><path d="M12 3c.5 4 2 6.5 6 7-4 .5-5.500 3-6 7-.5-4-2-6.500-6-7 4-.5 5.500-3 6-7Z"/></svg>Rent spending is up <b class="neg">8.4%</b></div>
+      <ul class="legend" id="legend"></ul>
+    </section>
+
+    <!-- Earning -->
+    <section class="card earning">
+      <div class="card-head">
+        <div class="title"><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 3h6l-1 3h-4Z"/><path d="M8 8c-3 3-4 6-4 9a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3c0-3-1-6-4-9Z"/></svg></span>Earning</div>
+        <div class="target"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>$8400</span><i><u id="targetBar"></u></i></div>
+      </div>
+      <h2 class="earn-num" id="earnTotal">$7,110.12</h2>
+      <small class="pos">+18% <em>vs last month</em></small>
+      <div class="bars" id="earnBars"></div>
+    </section>
+
+    <!-- Transactions -->
+    <section class="card tx">
+      <div class="card-head">
+        <div class="title"><span class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></span>Transactions</div>
+        <button class="round-ghost light">•••</button>
+      </div>
+      <div class="pending" id="pending">
+        <span class="logo tri"><svg viewBox="0 0 24 24"><path d="M12 5 20 19H4Z"/></svg></span>
+        <div><b>Asivest Subscriptions $300</b><small class="warn">Payment confirmation</small></div>
+        <button class="ok" id="okBtn" aria-label="Confirm"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></button>
+        <button class="no" id="noBtn" aria-label="Decline"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+      <ul class="tx-list" id="txList"></ul>
+    </section>
+
+  </main>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <form class="sheet" id="modalForm">
+    <h3 id="modalTitle">Transfer Balance</h3>
+    <label>Amount (USD)<input type="number" id="amount" min="1" step="0.01" placeholder="0.00" required></label>
+    <label>Note<input type="text" id="note" placeholder="Optional"></label>
+    <div class="row gap"><button type="button" class="btn outline" id="cancel">Cancel</button><button class="btn dark">Confirm</button></div>
+  </form>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
